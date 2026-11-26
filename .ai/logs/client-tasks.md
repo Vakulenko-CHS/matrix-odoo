@@ -2,6 +2,21 @@
 
 ## Entries (newest first)
 
+### 2026-11-26 — T-PAY-01 clarify outbound 10:36
+
+- **Summary:** Даніїлу: 3 питання (сума в листку vs утримання, табель вантажників, прибиральниця); перший payslip **грудень 2026**. T-PAY-01 → **waiting**. DRAFT → `outbound/2026-11-26-T-PAY-01-daniil-clarify.md`.
+- **Files:** `apps/tasks/{OUTBOUND.md,BOARD.md,outbound/2026-11-26-T-PAY-01-daniil-clarify.md,references/internal/T-PAY-01.md}`
+
+### 2026-11-26 — T-SER-02 outbound 10:15; T-PAY чеклист
+
+- **Summary:** Клієнту (Даніїл): SN на екран SO, PDF, портал S00275. BOARD/OUTBOUND. T-PAY-01: wages applied — payroll/payslip/проводки **не готові** (чеклист у internal T-PAY-01).
+- **Files:** `apps/tasks/{BOARD.md,OUTBOUND.md,outbound/2026-11-26-T-SER-02-daniil.md,references/internal/T-PAY-01.md}`
+
+### 2026-11-26 — Даніїл 25.11: зарплата + серійники S00275
+
+- **Summary:** T-PAY-01: 32k/30k/22д, проводки, 1700×4 прибиральниця, ПІБ Саш. T-SER-02: SN не в SO/PDF. Inbound + BOARD (PAY doing, SER waiting).
+- **Files:** `apps/tasks/inbound/2026-11-25-T-*.md`, BOARD
+
 ### 2026-11-18 — T-BED-01 Vadim даблчек → waiting другий pass
 
 - **Summary:** Відповідь Вадима (експорт чату). KNOWLEDGE 2026-11-18. Апруд Скай 116×200; решта з правками = оновлено-2. Імпорт Odoo ще ні.
