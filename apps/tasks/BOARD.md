@@ -1,6 +1,6 @@
 # Дошка
 
-Оновлено: **2026-11-30** (T-PAY-01 outbound **20:04** → waiting). Правила: [README.md](./README.md). **Чат → репо:** [OUTBOUND.md](./OUTBOUND.md). Референси: [references/](./references/). Довгі нотатки: [NOTES.md](./NOTES.md).
+Оновлено: **2026-12-01** (T-PUR/SER/PAY → unconfirmed). Правила: [README.md](./README.md). **Чат → репо:** [OUTBOUND.md](./OUTBOUND.md). Референси: [references/](./references/). Довгі нотатки: [NOTES.md](./NOTES.md).
 
 Пріоритет P0 = блокує правильну роботу клієнта або імпорт ліжок. P1 = база/доступ. P3 = з листа Вадима (низький).
 
@@ -30,11 +30,8 @@
 
 | ID | P | Назва | Beds | Gate | Блокери | Updated |
 |----|---|-------|------|------|---------|---------|
-| T-PUR-01 | P1 | Закупівля, поповнення, інструкція Данилу | yes | waiting | Даніїл — відповідь на 3 питання; з нашого боку дека мін. N (TODO) ([outbound](./outbound/2026-11-16-T-PUR-01-daniil.md) **15:30**) | 2026-11-16 |
 | T-BED-01 | P0 | Ліжка: KNOWLEDGE Q2–Q9 → fixed + імпорт | yes | waiting | Вадим — даблчек **`upd 2`** (після 18.11); **`upd 1`** без змін ([лог](#t-bed-01--ліжка-q2q9)) | 2026-11-18 |
 | T-VOL-01 | P1 | Об’єм / вага → Specs → Автотранспорт | no | waiting | Замовник — Google Sheet / будь-який файл об’єм-вага ([лог](#t-vol-01--обєм-і-вага-для-автотранспорту) **12:25**) | 2026-11-16 |
-| T-SER-02 | P1 | Авто SN — колонка SO + PDF + портал | no | waiting | Outbound **10:15** ([outbound](./outbound/2026-11-26-T-SER-02-daniil.md)); SO/PDF/портал apply; накладна/рахунок — ні ([inbound](./inbound/2026-11-25-T-SER-02-daniil.md)) | 2026-11-26 |
-| T-PAY-01 | P3 | Зарплата вантажників/прибиральниць | no | waiting | Outbound **30.11 20:04** ([outbound](./outbound/2026-11-30-T-PAY-01-daniil.md)); Даніїл — провести листки **12.2026** | 2026-11-30 |
 
 ## Колонка: unconfirmed
 
@@ -42,6 +39,9 @@
 
 | ID | P | Назва | Beds | Gate | Блокери | Updated |
 |----|---|-------|------|------|---------|---------|
+| T-PUR-01 | P1 | Закупівля, поповнення, інструкція Данилу | yes | unconfirmed | Outbound **15:30**; Даніїл — 3 питання / мін. N (TODO) | 2026-12-01 |
+| T-SER-02 | P1 | Авто SN — колонка SO + PDF + портал | no | unconfirmed | Apply SO/PDF/портал; outbound **10:15** | 2026-12-01 |
+| T-PAY-01 | P3 | Зарплата вантажників/прибиральниць | no | unconfirmed | Apply struct **5**; outbound **30.11 20:04** | 2026-12-01 |
 | T-QAL-01 | P1 | Якість Таня/Ліза/Оксана + зарплата ВТК | no | unconfirmed | — | 2026-11-16 |
 | T-DESC-01 | P1 | Опис рядка SO → ще PDF/екрани | maybe | unconfirmed | — | 2026-11-16 |
 
@@ -505,7 +505,7 @@
 
 **Блокери.** —
 
-**Стан.** Apply struct **5**, чернетки **12.2026**. **30.11 20:04** — [outbound](./outbound/2026-11-30-T-PAY-01-daniil.md) **відправлено** (текст у репо = редагована версія). **waiting:** Даніїл проводить листки / фідбек. [T-PAY-01.md](./references/internal/T-PAY-01.md).
+**Стан.** Apply struct **5**, чернетки **12.2026**. **30.11 20:04** — [outbound](./outbound/2026-11-30-T-PAY-01-daniil.md) **відправлено**. Pipeline **unconfirmed** (фідбек Даніїла — nice-to-have). [T-PAY-01.md](./references/internal/T-PAY-01.md).
 
 #### Лог
 
