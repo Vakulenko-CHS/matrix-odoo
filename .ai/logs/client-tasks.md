@@ -2,6 +2,21 @@
 
 ## Entries (newest first)
 
+### 2026-11-30 20:04 — T-PAY-01 outbound sent (Telegram)
+
+- **Summary:** Даніїлу відправлено фінал payroll (редагований текст у репо). ERP Ukraine відео + чеклист грудень. T-PAY-01 → **waiting** (проведення листків).
+- **Files:** `apps/tasks/{outbound/2026-11-30-T-PAY-01-daniil.md,OUTBOUND.md,BOARD.md}`
+
+### 2026-11-30 — T-PAY-01 final outbound (video + checklist)
+
+- **Summary:** Фінал для Даніїла: apply payroll, ERP Ukraine відео цілком, таблиця «відео vs Matrix», чеклист грудень, чесно про бухгалтера/v1. BOARD unconfirmed до фідбеку по проведенню.
+- **Files:** `apps/tasks/outbound/2026-11-30-T-PAY-01-daniil.md`, `OUTBOUND.md`, `BOARD.md`
+
+### 2026-11-30 — T-PAY-01 inbound 27.11 + pay01-payroll
+
+- **Summary:** Даніїл: 1364/1455 день, без ПДФО/ЄСВ, прибиральниця стабільно. Inbound + `pay01-payroll.ts`. Apply blocked API key. T-PAY doing.
+- **Files:** `apps/tasks/inbound/2026-11-27-T-PAY-01-daniil.md`, `src/commands/pay01Payroll.ts`, BOARD, T-PAY-01.md
+
 ### 2026-11-26 — T-PAY-01 clarify outbound 10:36
 
 - **Summary:** Даніїлу: 3 питання (сума в листку vs утримання, табель вантажників, прибиральниця); перший payslip **грудень 2026**. T-PAY-01 → **waiting**. DRAFT → `outbound/2026-11-26-T-PAY-01-daniil-clarify.md`.

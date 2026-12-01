@@ -2,6 +2,11 @@
 
 ## Entries (newest first)
 
+### 2026-11-30 — T-PAY-01 payroll apply
+
+- **Summary:** struct **5** «matrix: warehouse accrual pay»; wages 1455/1364/6800; ded rules off. Draft payslips 12.2026: **32010 / 30008×2 / 6800**. Struct **4** deactivated duplicate.
+- **Files:** `src/commands/pay01Payroll.ts`, `npm run pay01-payroll -- --apply`
+
 ### 2026-11-26 — T-SER-02 portal/PDF SN fix
 
 - **Summary:** QWeb inherits потребують `ir.ui.view.model=false`. Portal **3862**, PDF **3863** ( **3861** deactivated duplicate). Поле **25273** на SO **3860**. S00275 portal PDF: «Серійний №» + lots. Outbound клієнту **10:15**.

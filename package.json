@@ -68,6 +68,7 @@
     "usr01-tanya": "ts-node --transpile-only src/commands/usr01TanyaAccess.ts",
     "cost01-bom": "ts-node --transpile-only src/commands/studioCost01BomCost.ts",
     "pay01-wages": "ts-node --transpile-only src/commands/pay01Wages.ts",
+    "pay01-payroll": "ts-node --transpile-only src/commands/pay01Payroll.ts",
     "studio-so-serial": "ts-node --transpile-only src/commands/studioSoLineSerial.ts"
   },
   "keywords": [],

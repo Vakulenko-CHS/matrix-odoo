@@ -8,12 +8,13 @@ import { authenticate, create, executeKw, searchRead, write } from "../api/odoo"
 
 const APPLY = process.argv.includes("--apply");
 
-/** Саша Комірник → 32k/mo; вантажники 1/2 → 30k/mo (Даніїл 2025-11-25). */
+/** Денна ставка (Даніїл 2026-11-27). Повний payroll — `npm run pay01-payroll`. */
 const WAGES: { empId: number; wage: number; label: string }[] = [
-  { empId: 30, wage: 32_000, label: "Саша Комірник" },
-  { empId: 31, wage: 30_000, label: "Саша ватажник 1" },
-  { empId: 32, wage: 30_000, label: "Саша вантажник 2" },
+  { empId: 30, wage: 1455, label: "Саша Комірник" },
+  { empId: 31, wage: 1364, label: "Саша ватажник 1" },
+  { empId: 32, wage: 1364, label: "Саша вантажник 2" },
 ];
+const CLEANER_WAGE = 6800;
 
 async function setWage(empId: number, wage: number, label: string) {
   const [e] = await searchRead<{ version_id: [number, string] | false }>(
@@ -47,6 +48,7 @@ async function ensureCleaner() {
   );
   if (existing) {
     console.log(`ok     employee «${name}» id=${existing.id}`);
+    await setWage(existing.id, CLEANER_WAGE, name);
     return;
   }
   console.log(`${APPLY ? "CREATE" : "would"} hr.employee «${name}»`);

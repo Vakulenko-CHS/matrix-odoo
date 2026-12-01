@@ -3,7 +3,7 @@
 Session notes → [logs/](logs/). Keep this file slim.  
 Start: [.ai/INDEX.md](./INDEX.md) → **this file**. Open logs only when **Log index** matches.
 
-Last updated: **2026-11-26** (T-SER-02 outbound 10:15; T-PAY wages apply)
+Last updated: **2026-11-30 20:04** (T-PAY-01 outbound sent → waiting)
 
 ---
 
