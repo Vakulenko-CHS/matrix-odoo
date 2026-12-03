@@ -124,7 +124,9 @@ function stripSyntaxPreamble(content: string): {
 }
 
 function titleCaseProduct(raw: string): string {
-  return raw
+  const gas = raw.match(/^(.*?),?\s*газовий\s+підйомний\s+механізм\s*$/iu);
+  const head = (gas ? gas[1] : raw).replace(/,\s*$/, "");
+  const cased = head
     .replace(/\s+/g, " ")
     .trim()
     .split(" ")
@@ -134,6 +136,7 @@ function titleCaseProduct(raw: string): string {
       return word.charAt(0).toUpperCase() + word.slice(1);
     })
     .join(" ");
+  return gas ? `${cased}, газовий підйомний механізм` : cased;
 }
 
 function safeFileName(title: string): string {

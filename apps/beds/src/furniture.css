@@ -115,7 +115,8 @@
   background: var(--ochre);
   color: var(--sheet);
 }
-.furn-badge--upd-2 {
+.furn-badge--upd-2,
+.furn-badge--upd-3 {
   background: var(--ply-dark);
   color: var(--graphite);
   box-shadow: inset 0 0 0 1px var(--rule);

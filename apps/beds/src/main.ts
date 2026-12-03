@@ -71,12 +71,14 @@ function slugFromKey(key: string): string | null {
 
 const slugsWithFixed = new Set<string>();
 const slugsWithUpd1 = new Set<string>();
+const slugsWithUpd2 = new Set<string>();
 const slugsWithDiffMd = new Set<string>();
 for (const key of Object.keys(files)) {
   const s = slugFromKey(key);
   if (!s) continue;
   if (key.endsWith("/fixed.md")) slugsWithFixed.add(s);
   if (key.endsWith("/upd-1.md")) slugsWithUpd1.add(s);
+  if (key.endsWith("/upd-2.md")) slugsWithUpd2.add(s);
   if (key.endsWith("/DIFF.md")) slugsWithDiffMd.add(s);
 }
 
@@ -99,6 +101,7 @@ function versionListFor(it: Item): BedVersionOpt[] {
   return bedVersions(it.vadim_review, {
     original: hasOriginal(it.slug),
     upd1Snap: slugsWithUpd1.has(it.slug),
+    upd2Snap: slugsWithUpd2.has(it.slug),
     fixed: slugsWithFixed.has(it.slug),
   });
 }
@@ -159,10 +162,10 @@ function renderList() {
       ap.textContent = "апрув";
       slotExtra.append(ap);
     }
-    if (it.vadim_review === "upd-1" || it.vadim_review === "upd-2") {
+    if (it.vadim_review === "upd-1" || it.vadim_review === "upd-2" || it.vadim_review === "upd-3") {
       const rv = document.createElement("span");
       rv.className = `furn-badge furn-badge--${it.vadim_review}`;
-      rv.textContent = it.vadim_review === "upd-2" ? "upd 2" : "upd 1";
+      rv.textContent = it.vadim_review.replace("-", " ");
       slotUpd.append(rv);
     } else if (it.status !== "draft-fixed" && it.status !== "etalon") {
       const badge = document.createElement("span");

@@ -1,4 +1,4 @@
-# DIFF — leya-90x200
+# DIFF — leya-90x200-gas
 
 Дата: 2026-11-09
 
@@ -10,3 +10,7 @@
 
 **ai-check:** bad · applied=126 · errors=0 (перевір `npm run ai-check -- --as-is …/fixed.md`).
 
+
+## 2026-12-02 — назва
+
+- H1 і товар цеху 9 знову містять «Газовий Під.механізм», як перший рядок original.

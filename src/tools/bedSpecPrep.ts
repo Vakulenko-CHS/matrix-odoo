@@ -68,9 +68,22 @@ const ETALON_ATTR_BLOCK = `# СПИСОК АТРИБУТІВ Готового Д
 Цехи:
 `;
 
-function bedAttrBlock(slug: string): string {
+function bedAttrBlock(slug: string, bortik: boolean, pruzhOn: boolean): string {
   const napov = slug === "delta" ? "✅" : "❌";
-  const pruzh = "❌";
+  const pruzh = pruzhOn ? "✅" : "❌";
+  const pruzhInstr = pruzhOn
+    ? `2. %Диван Пружинний Блок%:
+   Значення атрибута: "Посилений", "Звичайний"
+   Впливає на цехи: (5, 6, 9)`
+    : `2. %Диван Пружинний Блок%: на ліжках зазвичай вимкнено (один набір поролону в цеху 5).`;
+  const bortikAttr = bortik ? `"Бортик", ✅\n` : "";
+  const bortikInstr = bortik
+    ? `
+9. %Бортик%
+   Значення атрибута: "Додано", "Немає"
+   Впливає на цех: (9)
+`
+    : "";
   return `# СПИСОК АТРИБУТІВ Готового Дивану:
 
 "Тканина", ✅
@@ -79,7 +92,7 @@ function bedAttrBlock(slug: string): string {
 "Диван Розмір Бильця", ❌
 "Колір Ламінату", ❌
 "Дно Каркасу", ✅
-
+${bortikAttr}
 "Ізголовье в тканині", ✅
 
 ## Інструкції який атрибут впливає на які цехи і специфікації:
@@ -88,7 +101,7 @@ function bedAttrBlock(slug: string): string {
    Значення атрибута: "Рене 4", "Рене 20", "Рене 23", "Рене 26" ... т.д
    Впливає на цехи: (7, 8, 9-1, 9)
 
-2. %Диван Пружинний Блок%: на ліжках зазвичай вимкнено (один набір поролону в цеху 5).
+${pruzhInstr}
 
 3. %Диван Наповнювач Подушек%:
    Впливає на цехи: (9-1, 9) — лише якщо атрибут увімкнено.
@@ -100,7 +113,7 @@ function bedAttrBlock(slug: string): string {
 7. %Ізголовье в тканині%:
    Значення атрибута: "Додано", "Немає"
    Впливає на цех: (9)
-
+${bortikInstr}
 Цехи:
 `;
 }
@@ -228,7 +241,20 @@ export function applyBedSpecPrep(
 ): string {
   let out = content.trimStart();
   const lines = out.split("\n");
-  if (lines[0] && displayName && !lines[0].includes(displayName.slice(0, 12))) {
+  const srcGas = /газов/iu.test(lines[0] ?? "");
+  const headEnd = content.search(/^# Цех №/m);
+  const head = headEnd === -1 ? content.slice(0, 900) : content.slice(0, headEnd);
+  const hasBortik = /"Бортик"\s*,?\s*✅/u.test(head);
+  const pruzhOn = /"Диван Пружинний Блок"\s*,?\s*✅/u.test(head);
+  if (srcGas) {
+    const base = (displayName || lines[0] || "")
+      .replace(/,?\s+газовий\s+підйомний\s+механізм/iu, "")
+      .replace(/\s+газовий\s+під\.?\s*механізм/iu, "")
+      .replace(/\s+газ\s+підйомний/iu, "")
+      .trim();
+    lines[0] = `${base}, газовий підйомний механізм`;
+    out = lines.join("\n");
+  } else if (lines[0] && displayName && !lines[0].includes(displayName.slice(0, 12))) {
     lines[0] = displayName;
     out = lines.join("\n");
   }
@@ -239,7 +265,7 @@ export function applyBedSpecPrep(
   } else if (profile === "terry-gas") {
     // etalon file — only body fixes if needed
   } else {
-    out = replaceAttrSection(out, bedAttrBlock(slug));
+    out = replaceAttrSection(out, bedAttrBlock(slug, hasBortik, pruzhOn));
   }
 
   out = fixIzgolovyeBody(out);
@@ -461,5 +487,27 @@ if (require.main === module) {
     `🧩[Ізголовье в тканині - нарізані матеріали] (%Тканина%) - 1 шт. // @Ізголовье в тканині=Додано <!-- Купляється -->\n`,
   );
   if (bought.includes("Купляється")) throw new Error("strip bought failed");
+  const titled = applyBedSpecPrep(
+    `ліжко Хьюго 80х200 газовий під.механізм\n\n# СПИСОК АТРИБУТІВ Готового Дивану:\n\n"Бортик" ✅\n\n# Цех №1 Дерева\n`,
+    "hugo-80x200-gas",
+    "Ліжко Хьюго 80х200",
+  );
+  if (!titled.startsWith("Ліжко Хьюго 80х200, газовий підйомний механізм\n")) {
+    throw new Error("gas title dropped");
+  }
+  if (!titled.includes('"Бортик", ✅')) throw new Error("bortik attr dropped");
+  const spring = applyBedSpecPrep(
+    `Ліжко Террі 80х190\n\n# СПИСОК АТРИБУТІВ Готового Дивану:\n\n"Диван Пружинний Блок", ✅\n\n# Цех №1 Дерева\n`,
+    "terry-80x190",
+    "Ліжко Террі 80х190",
+  );
+  if (!spring.includes('"Диван Пружинний Блок", ✅')) throw new Error("spring mark flipped off");
+  const leya = applyBedSpecPrep(
+    `ліжко Лея 90х200 газовий під.механізм\n\n# СПИСОК АТРИБУТІВ Готового Дивану:\n\n7. %Бортик%\n\n# Цех №1 Дерева\n`,
+    "leya-90x200-gas",
+    "Ліжко Лея 90х200",
+  );
+  if (leya.includes('"Бортик", ✅')) throw new Error("bortik invented from instruction");
+  if (!leya.startsWith("Ліжко Лея 90х200, газовий підйомний механізм\n")) throw new Error("leya gas");
   console.log("bedSpecPrep self-check ok");
 }

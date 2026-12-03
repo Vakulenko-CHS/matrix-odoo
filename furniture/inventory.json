@@ -69,7 +69,7 @@
   },
   {
     "slug": "terry-80x190-gas",
-    "name": "Ліжко Террі 80х190 газ підйомний",
+    "name": "Ліжко Террі 80х190, газовий підйомний механізм",
     "hackmd": "https://hackmd.io/v-c9BkWzQCGFFnuc3UoJ6Q",
     "note_id": "v-c9BkWzQCGFFnuc3UoJ6Q",
     "progress": "Нові атрибути ➕",
@@ -86,7 +86,7 @@
   },
   {
     "slug": "terry-80x200-gas",
-    "name": "Ліжко Террі 80х200 газ підйомний",
+    "name": "Ліжко Террі 80х200, газовий підйомний механізм",
     "hackmd": "https://hackmd.io/p3n9pCeLSTOz8bv_CSlh1w",
     "note_id": "p3n9pCeLSTOz8bv_CSlh1w",
     "progress": "Нові атрибути ➕",
@@ -103,7 +103,7 @@
   },
   {
     "slug": "terry-90x190-gas",
-    "name": "Ліжко Террі 90х190 газ підйомний",
+    "name": "Ліжко Террі 90х190, газовий підйомний механізм",
     "hackmd": "https://hackmd.io/yKiTsaB8SraE2MTH6ZBsNA",
     "note_id": "yKiTsaB8SraE2MTH6ZBsNA",
     "progress": "Нові атрибути ➕",
@@ -120,7 +120,7 @@
   },
   {
     "slug": "terry-90x200-gas",
-    "name": "Ліжко Террі 90х200 газ підйомний",
+    "name": "Ліжко Террі 90х200, газовий підйомний механізм",
     "hackmd": "https://hackmd.io/spSyD54dTXy6iaLycQTsQw",
     "note_id": "spSyD54dTXy6iaLycQTsQw",
     "progress": "Нові атрибути ➕",
@@ -137,7 +137,7 @@
   },
   {
     "slug": "terry-120x190-gas",
-    "name": "Ліжко Террі 120х190",
+    "name": "Ліжко Террі 120х190, газовий підйомний механізм",
     "hackmd": "https://hackmd.io/xLw64GFRTmOjqc93Y6bKLg",
     "note_id": "xLw64GFRTmOjqc93Y6bKLg",
     "progress": "Нові атрибути ➕",
@@ -154,7 +154,7 @@
   },
   {
     "slug": "terry-120x200-gas",
-    "name": "Ліжко Террі 120х200",
+    "name": "Ліжко Террі 120х200, газовий підйомний механізм",
     "hackmd": "https://hackmd.io/gy5g6r-YQKaVYNwv2GT-nQ",
     "note_id": "gy5g6r-YQKaVYNwv2GT-nQ",
     "progress": "Нові атрибути ➕",
@@ -223,7 +223,7 @@
   },
   {
     "slug": "sky-80x190-gas",
-    "name": "Ліжко Скай 80х190 газ підйомний",
+    "name": "Ліжко Скай 80х190, газовий підйомний механізм",
     "hackmd": "https://hackmd.io/kQ9zlpe1R7iwQB0P7fWPLQ",
     "note_id": "kQ9zlpe1R7iwQB0P7fWPLQ",
     "progress": "",
@@ -240,7 +240,7 @@
   },
   {
     "slug": "sky-80x200-gas",
-    "name": "Ліжко Скай 80х200 газ підйомний",
+    "name": "Ліжко Скай 80х200, газовий підйомний механізм",
     "hackmd": "https://hackmd.io/5B_ejT1AQnawyqUGbcKE4w",
     "note_id": "5B_ejT1AQnawyqUGbcKE4w",
     "progress": "",
@@ -257,7 +257,7 @@
   },
   {
     "slug": "sky-90x190-gas",
-    "name": "Ліжко Скай 90х190 газ підйомний",
+    "name": "Ліжко Скай 90х190, газовий підйомний механізм",
     "hackmd": "https://hackmd.io/wZaFaszYRPajuOOWyp_YGQ",
     "note_id": "wZaFaszYRPajuOOWyp_YGQ",
     "progress": "",
@@ -274,7 +274,7 @@
   },
   {
     "slug": "sky-90x200-gas",
-    "name": "Ліжко Скай 90х200 газ підйомний",
+    "name": "Ліжко Скай 90х200, газовий підйомний механізм",
     "hackmd": "https://hackmd.io/dtL1IwZtQFyPhW5S2bmEvg",
     "note_id": "dtL1IwZtQFyPhW5S2bmEvg",
     "progress": "",
@@ -562,8 +562,8 @@
     "vadim_review": "upd-1"
   },
   {
-    "slug": "hugo-90x200",
-    "name": "Ліжко Хьюго 90х200",
+    "slug": "hugo-90x200-gas",
+    "name": "Ліжко Хьюго 90х200, газовий підйомний механізм",
     "hackmd": "https://hackmd.io/28w7-XOpTW2TLpWw9t29zg",
     "note_id": "28w7-XOpTW2TLpWw9t29zg",
     "progress": "",
@@ -576,11 +576,11 @@
       "v": ""
     },
     "status": "draft-fixed",
-    "vadim_review": "upd-2"
+    "vadim_review": "upd-3"
   },
   {
-    "slug": "hugo-80x200",
-    "name": "Ліжко Хьюго 80х200",
+    "slug": "hugo-80x200-gas",
+    "name": "Ліжко Хьюго 80х200, газовий підйомний механізм",
     "hackmd": "https://hackmd.io/Owy-FqTOTmOkv512jFv7ug",
     "note_id": "Owy-FqTOTmOkv512jFv7ug",
     "progress": "",
@@ -593,11 +593,11 @@
       "v": ""
     },
     "status": "draft-fixed",
-    "vadim_review": "upd-2"
+    "vadim_review": "upd-3"
   },
   {
-    "slug": "hugo-80x190",
-    "name": "Ліжко Хьюго 80х190",
+    "slug": "hugo-80x190-gas",
+    "name": "Ліжко Хьюго 80х190, газовий підйомний механізм",
     "hackmd": "https://hackmd.io/K9MbMaBCSQq9ECJpixRlUw",
     "note_id": "K9MbMaBCSQq9ECJpixRlUw",
     "progress": "",
@@ -610,11 +610,11 @@
       "v": ""
     },
     "status": "draft-fixed",
-    "vadim_review": "upd-2"
+    "vadim_review": "upd-3"
   },
   {
-    "slug": "hugo-90x190",
-    "name": "Ліжко Хьюго 90х190",
+    "slug": "hugo-90x190-gas",
+    "name": "Ліжко Хьюго 90х190, газовий підйомний механізм",
     "hackmd": "https://hackmd.io/0fhIl4CSR-SspBL97-6Weg",
     "note_id": "0fhIl4CSR-SspBL97-6Weg",
     "progress": "",
@@ -627,11 +627,11 @@
       "v": ""
     },
     "status": "draft-fixed",
-    "vadim_review": "upd-2"
+    "vadim_review": "upd-3"
   },
   {
-    "slug": "leya-90x200",
-    "name": "Ліжко Лея 90х200",
+    "slug": "leya-90x200-gas",
+    "name": "Ліжко Лея 90х200, газовий підйомний механізм",
     "hackmd": "https://hackmd.io/TIjK08qhQP2yJUJHcIbyIg",
     "note_id": "TIjK08qhQP2yJUJHcIbyIg",
     "progress": "",
@@ -647,8 +647,8 @@
     "vadim_review": "upd-1"
   },
   {
-    "slug": "sky-120x200",
-    "name": "Ліжко Скай 120х200",
+    "slug": "sky-120x200-gas",
+    "name": "Ліжко Скай 120х200, газовий підйомний механізм",
     "hackmd": "https://hackmd.io/7oymKJMrQ9atGGJGqlWuow",
     "note_id": "7oymKJMrQ9atGGJGqlWuow",
     "progress": "",
@@ -664,8 +664,8 @@
     "vadim_review": "upd-2"
   },
   {
-    "slug": "sky-120x190",
-    "name": "Ліжко Скай 120х190",
+    "slug": "sky-120x190-gas",
+    "name": "Ліжко Скай 120х190, газовий підйомний механізм",
     "hackmd": "https://hackmd.io/ii-eao66QpKGMU4EulmMmQ",
     "note_id": "ii-eao66QpKGMU4EulmMmQ",
     "progress": "",

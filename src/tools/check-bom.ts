@@ -121,6 +121,11 @@ export function runBomCheck(
       if (blockIsPurchased) {
         // Purchased item — no BOM needed, just info
         console.log(`  [BUY] ${section}: "${blockOutputText}" — купляється, специфікація не потрібна`);
+      } else if (/Поролон - нарізані компоненти\]\s*Бортик/u.test(blockOutputText)) {
+        // Клієнт і еталон Террі лишають цей рядок без кг. Не блок імпорту.
+        const msg = `[NOTE] ${section}: поролон бортика без компонентів "${blockOutputText}"`;
+        console.log(`  ${msg}`);
+        issues.push(msg);
       } else {
         const msg = `[EMPTY] ${section}: порожня специфікація "${blockOutputText}"`;
         console.log(`  ${msg}`);
