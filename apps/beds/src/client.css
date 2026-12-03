@@ -1,0 +1,89 @@
+.client-main {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.client-bar {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  max-height: 4.6rem;
+  padding: 6px 14px;
+  border-bottom: 1px solid var(--rule);
+  overflow: hidden;
+}
+.client-title {
+  display: none;
+}
+.client-note {
+  margin: 0 0 0 auto;
+  padding: 0 4px 0 0;
+  flex: 1 1 16rem;
+  min-width: 0;
+  max-height: 3.6rem;
+  overflow: auto;
+  border: 0;
+  background: transparent;
+  font-family: var(--ui);
+  font-size: 12px;
+  line-height: 1.35;
+  list-style: none;
+}
+.client-sizes {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+.client-size-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  align-items: center;
+}
+.client-size-label {
+  font-family: var(--ui);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.client-size-sep {
+  width: 1px;
+  height: 22px;
+  background: var(--graphite);
+  opacity: 0.45;
+}
+.client-sizes button {
+  font-family: var(--ui);
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+  padding: 4px 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.client-sizes button.on {
+  background: var(--ply-dark);
+}
+.client-spec.lined-host {
+  flex: 0 0 var(--text-pane, 58%);
+  min-height: 80px;
+  margin: 0 14px;
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+}
+.client-stack {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.client-shop {
+  flex: 1 1 auto;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+}
