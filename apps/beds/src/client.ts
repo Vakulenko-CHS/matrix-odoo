@@ -50,27 +50,52 @@ function familyTitle(name: string): string {
   return name.replace(/\s+\d+х\d+/, "").replace(/,\s*$/, "");
 }
 
-/** Склад без чисел: розмір, площа, кг і ціна не розрізняють ліжка. Зайвий рядок компонента — розрізняє. */
+const SKIP_LINE =
+  /^(або|і може бути|і|ціна|значення атрибута|впливає на цех|<<)/iu;
+const QTY_TAIL = /[\s]*[-–—]\s*[\d.,]+\s*(?:m³|m²|кг|шт\.?|m)?(?=\s*\/\/|\s*$)/iu;
+
+/** Склад без свого розміру і кількостей. Інший артикул або атрибут — розрізняє. */
 function componentKey(text: string, slug: string): string {
   const m = slug.match(/(\d+)x(\d+)/);
-  let t = text;
-  if (m) {
-    for (const pair of [`${m[1]}х${m[2]}`, `${m[1]}x${m[2]}`]) t = t.split(pair).join("");
-  }
+  const own = m ? [`${m[1]}х${m[2]}`, `${m[1]}x${m[2]}`] : [];
   const lines: string[] = [];
-  for (const raw of t.split("\n")) {
-    const s0 = raw.trim();
-    if (!s0 || s0.startsWith("#") || s0.startsWith("//") || s0.startsWith("<!--")) continue;
-    if (/^(або|і|ціна)\b/iu.test(s0) || s0.startsWith('"') || /^\d+\./.test(s0)) continue;
-    const s = s0
-      .replace(/\([^)]*\d[^)]*\)/gu, "")
-      .replace(/-\s*[\d.,]+\s*(?:m³|m²|кг|шт\.?|m)?/gu, "")
-      .replace(/\d+(?:[.,]\d+)?/gu, "")
-      .replace(/\s+/g, " ")
-      .trim();
-    if (s) lines.push(s);
+  for (const raw of text.split("\n")) {
+    let s0 = raw.replace(/<!--.*?-->/gu, "").trim();
+    if (!s0 || s0.startsWith("#") || s0.startsWith("//") || s0.startsWith('"') || /^\d+\./.test(s0)) {
+      continue;
+    }
+    if (SKIP_LINE.test(s0)) continue;
+    for (const pair of own) s0 = s0.split(pair).join("");
+    s0 = s0.replace(/\([^)]*\d[^)]*\)/gu, "").replace(/\{[^}]*\d[^}]*\}/gu, "");
+    s0 = s0.replace(QTY_TAIL, "").replace(/\s*\/\/.*$/u, "").replace(/\s+/g, " ").trim();
+    if (s0) lines.push(s0);
   }
+  lines.sort((a, b) => a.localeCompare(b, "uk"));
   return lines.join("\n");
+}
+
+function stemLine(line: string): string {
+  return line
+    .replace(/\s*\(%[^)]*\)/gu, "")
+    .replace(/\s*\/\/.*$/u, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLocaleLowerCase("uk");
+}
+
+function bitName(line: string): string {
+  const visible = line.replace(/\s*\(%[^)]*\)/gu, "").replace(/\s*\/\/.*$/u, "").replace(QTY_TAIL, "").replace(/\s+/g, " ").trim();
+  const named = visible.match(/\]\s+(.+)$/u);
+  const bracket = visible.match(/\[([^\]]+)\]/u);
+  if (named && !/^Ліжко\b/iu.test(named[1])) return named[1].trim();
+  if (bracket) return bracket[1];
+  return visible.slice(0, 48);
+}
+
+function attrMarks(line: string): string[] {
+  const off = [...line.matchAll(/%([^%]+)❌%/gu)].map((m) => m[1]);
+  const at = [...line.matchAll(/@\s*([^%=]+)=/gu)].map((m) => m[1].trim());
+  return [...off, ...at];
 }
 
 const groups = new Map<string, Item[]>();
@@ -104,7 +129,7 @@ async function readSpec(slug: string): Promise<string> {
 function clustersOf(specs: { slug: string; text: string }[]): string[][] {
   const bags = new Map<string, string[]>();
   for (const spec of specs) {
-    const key = componentKey(spec.text, spec.slug);
+    const key = componentKey(spec.text, spec.slug).toLocaleLowerCase("uk");
     const bag = bags.get(key) ?? [];
     bag.push(spec.slug);
     bags.set(key, bag);
@@ -118,38 +143,66 @@ function clustersOf(specs: { slug: string; text: string }[]): string[][] {
   });
 }
 
-function shortBit(line: string): string {
-  const bracket = line.match(/\[([^\]]+)\]/u);
-  if (bracket) return bracket[1].split(" - ")[0];
-  return line.replace(/\s*\(.*$/, "").trim().slice(0, 28);
+function whyOther(baseLines: string[], hereLines: string[]): string {
+  const left = [...baseLines];
+  const extra: string[] = [];
+  const missing: string[] = [];
+  const attrs: string[] = [];
+  for (const line of hereLines) {
+    const stem = stemLine(line);
+    const idx = left.findIndex((was) => stemLine(was) === stem);
+    if (idx < 0) {
+      extra.push(bitName(line));
+      continue;
+    }
+    const was = left.splice(idx, 1)[0];
+    const lost = attrMarks(was).filter((name) => !attrMarks(line).includes(name));
+    const gained = attrMarks(line).filter((name) => !attrMarks(was).includes(name));
+    attrs.push(...lost, ...gained);
+  }
+  for (const was of left) missing.push(bitName(was));
+  const uniq = (xs: string[]) => [...new Set(xs.filter(Boolean))];
+  let extraU = uniq(extra);
+  let missingU = uniq(missing);
+  const both = extraU.filter((name) => missingU.includes(name));
+  extraU = extraU.filter((name) => !both.includes(name));
+  missingU = missingU.filter((name) => !both.includes(name));
+  const parts = [
+    extraU.length ? `є ${extraU.join(", ")}` : "",
+    missingU.length ? `немає ${missingU.join(", ")}` : "",
+    uniq(attrs).length ? `змінений атрибут: ${uniq(attrs).join(", ")}` : "",
+  ].filter(Boolean);
+  return parts.join("; ");
+}
+
+function mainCluster(clusters: string[][]): string[] {
+  return clusters.reduce((best, group) => (group.length > best.length ? group : best), clusters[0] ?? []);
 }
 
 function familyNote(specs: { slug: string; text: string }[], clusters: string[][]): string[] {
   if (specs.length < 2) return ["Один розмір."];
-  const anchor = clusters.find((group) => group.length > 1)?.[0] ?? specs[0].slug;
-  const anchorSpec = specs.find((spec) => spec.slug === anchor) ?? specs[0];
-  const base = new Set(componentKey(anchorSpec.text, anchorSpec.slug).split("\n"));
+  const main = mainCluster(clusters);
+  const anchorSpec = specs.find((spec) => spec.slug === main[0]) ?? specs[0];
+  const base = componentKey(anchorSpec.text, anchorSpec.slug).split("\n").filter(Boolean);
+  const mainLabels = main.map(sizeLabel).join(", ");
   const bits: string[] = [];
-  const bare: string[] = [];
   for (const group of clusters) {
     const labels = group.map(sizeLabel).join(", ");
-    if (group.length > 1) {
-      bits.push(`${labels} — той самий склад. Міняються розмір і кількості.`);
+    if (group === main || (group.length === main.length && group.every((slug, i) => slug === main[i]))) {
+      if (main.length > 1) bits.push(`${labels} — той самий склад. Міняються розмір і кількості.`);
       continue;
     }
     const text = specs.find((s) => s.slug === group[0])?.text ?? "";
-    const here = new Set(componentKey(text, group[0]).split("\n"));
-    const baseShort = new Set([...base].map(shortBit));
-    const hereShort = new Set([...here].map(shortBit));
-    const extra = [...new Set([...here].map(shortBit).filter((name) => name && !baseShort.has(name)))].slice(0, 3);
-    const missing = [...new Set([...base].map(shortBit).filter((name) => name && !hereShort.has(name)))].slice(0, 2);
-    const why = [extra.length ? `є ${extra.join(", ")}` : "", missing.length ? `немає ${missing.join(", ")}` : ""]
-      .filter(Boolean)
-      .join("; ");
-    if (why) bits.push(`${labels} — інший склад: ${why}.`);
-    else bare.push(labels);
+    const here = componentKey(text, group[0]).split("\n").filter(Boolean);
+    const why = whyOther(base, here);
+    if (group.length > 1) {
+      bits.push(
+        `${labels} — між собою той самий склад, інакше ніж ${mainLabels}${why ? `: ${why}` : "."}`,
+      );
+      continue;
+    }
+    bits.push(`${labels} — інший склад${why ? `: ${why}` : "."}`);
   }
-  if (bare.length) bits.push(`${bare.join(", ")} — інший склад.`);
   return bits;
 }
 
@@ -235,12 +288,15 @@ async function openFamily() {
   const list = groups.get(currentKey) ?? [];
   markOn();
   const specs = await textsFor(list);
-  if (currentKey !== listEl.querySelector("button.on")?.dataset.key) return;
+  const on = listEl.querySelector("button.on");
+  if (!(on instanceof HTMLButtonElement) || currentKey !== on.dataset.key) return;
   titleEl.textContent = familyTitle(list[0]?.name ?? "");
   if (sizesKey !== currentKey) {
     const clusters = clustersOf(specs);
-    const same = clusters.filter((group) => group.length > 1).flat();
-    const other = clusters.filter((group) => group.length === 1).flat();
+    const main = mainCluster(clusters);
+    const same = main.length > 1 ? main : [];
+    const sameSet = new Set(same);
+    const other = specs.map((spec) => spec.slug).filter((slug) => !sameSet.has(slug));
     sizesEl.replaceChildren();
     const addRow = (label: string, slugs: string[]) => {
       if (!slugs.length) return;
@@ -288,6 +344,79 @@ async function openFamily() {
   markOn();
   paintSpec(specCache.get(currentSlug) ?? "");
 }
+
+const copyBtn = document.getElementById("copy-ref") as HTMLButtonElement;
+type TextMark = { line: number; col: number };
+
+function markInSpec(node: Node, offset: number): TextMark | null {
+  const el = node instanceof Element ? node : node.parentElement;
+  const row = el?.closest(".lined-row");
+  if (!(row instanceof HTMLElement) || !specPane.body.contains(row)) return null;
+  const m = /-L(\d+)$/.exec(row.id);
+  const line = m ? Number(m[1]) : 0;
+  if (!line) return null;
+  const text = (row.textContent ?? "").replace(/\u00a0/g, "");
+  const col = text.length ? Math.max(1, Math.min(text.length + 1, offset + 1)) : 1;
+  return { line, col };
+}
+
+function hideCopy() {
+  copyBtn.hidden = true;
+}
+
+function showCopyForSelection() {
+  const sel = window.getSelection();
+  if (!sel || sel.isCollapsed) {
+    hideCopy();
+    return;
+  }
+  const a = markInSpec(sel.anchorNode!, sel.anchorOffset);
+  const b = markInSpec(sel.focusNode!, sel.focusOffset);
+  if (!a || !b) {
+    hideCopy();
+    return;
+  }
+  const range = sel.getRangeAt(0);
+  const box = range.getBoundingClientRect();
+  if (!box.width && !box.height) {
+    hideCopy();
+    return;
+  }
+  copyBtn.hidden = false;
+  const left = Math.min(window.innerWidth - 220, Math.max(8, box.left));
+  const top = Math.max(8, box.top - 32);
+  copyBtn.style.left = `${left}px`;
+  copyBtn.style.top = `${top}px`;
+  copyBtn.dataset.startLine = String(Math.min(a.line, b.line));
+  copyBtn.dataset.endLine = String(Math.max(a.line, b.line));
+  const start = a.line < b.line || (a.line === b.line && a.col <= b.col) ? a : b;
+  const end = start === a ? b : a;
+  copyBtn.dataset.startCol = String(start.col);
+  copyBtn.dataset.endCol = String(end.col);
+  copyBtn.dataset.picked = sel.toString();
+}
+
+document.addEventListener("selectionchange", () => {
+  requestAnimationFrame(showCopyForSelection);
+});
+specPane.body.addEventListener("scroll", hideCopy, { passive: true });
+
+copyBtn.addEventListener("mousedown", (e) => e.preventDefault());
+copyBtn.addEventListener("click", async () => {
+  const name = items.find((it) => it.slug === currentSlug)?.name ?? titleEl.textContent ?? "";
+  const sl = copyBtn.dataset.startLine ?? "";
+  const eln = copyBtn.dataset.endLine ?? "";
+  const sc = copyBtn.dataset.startCol ?? "";
+  const ec = copyBtn.dataset.endCol ?? "";
+  const picked = copyBtn.dataset.picked ?? "";
+  const pack = `${name}\n${sl}:${sc} - ${eln}:${ec}\n\n\`\`\`\n${picked}\n\`\`\``;
+  await navigator.clipboard.writeText(pack);
+  copyBtn.textContent = "Скопійовано";
+  window.setTimeout(() => {
+    copyBtn.textContent = "Скопіювати з референсом";
+    hideCopy();
+  }, 800);
+});
 
 renderList();
 void openFamily();

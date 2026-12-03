@@ -2,6 +2,13 @@
 
 ## Entries (newest first)
 
+### 2026-12-03 — примітки складу і копія з референсом
+
+- **Agent / human:** agent / user
+- **Summary:** Примітки `client-note` рахують склад без кількостей і свого WxH, лишають амортизатори й чужий розмір каркаса. Найбільша група — «той самий склад». Копія виділення: назва, розмір, рядки, колонки.
+- **Files:** `apps/beds/src/client.ts`, `apps/beds/src/client.css`, `apps/beds/last-check.html`
+- **Git:** not committed
+
 ### 2026-12-03 — ланцюг бортика Скай і чохол Хьюго
 
 - **Agent / human:** agent / user

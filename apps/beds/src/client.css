@@ -87,3 +87,18 @@
   display: flex;
   flex-direction: column;
 }
+.client-copy-ref {
+  position: fixed;
+  z-index: 20;
+  font-family: var(--ui);
+  font-size: 12px;
+  padding: 4px 8px;
+  border: 1px solid var(--rule);
+  background: var(--ply-dark);
+  color: var(--graphite);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.client-copy-ref:not([hidden]) {
+  display: block;
+}
