@@ -8,10 +8,13 @@ import { createLinedPane } from "./lined-doc.ts";
 
 type Item = { slug: string; name: string };
 
-const files = import.meta.glob("../../../furniture/beds/*/fixed.md", {
+const files = import.meta.glob("../../../furniture/beds/*/{fixed,upd-1,upd-2}.md", {
   query: "?raw",
   eager: false,
 }) as Record<string, () => Promise<{ default: string } | string>>;
+
+/** shortcut: last-check hides upd 4 until Lira laminate is confirmed; set false to show fixed.md */
+const LAST_CHECK_BEFORE_UPD4 = true;
 
 const items = inventory as Item[];
 const listEl = document.getElementById("list")!;
@@ -114,9 +117,18 @@ for (const list of groups.values()) {
 }
 
 const fileBySlug = new Map<string, string>();
+type SnapKind = "fixed" | "upd-1" | "upd-2";
+const rank: Record<SnapKind, number> = LAST_CHECK_BEFORE_UPD4
+  ? { "upd-2": 2, "upd-1": 1, fixed: 0 }
+  : { fixed: 2, "upd-2": 1, "upd-1": 0 };
 for (const key of Object.keys(files)) {
-  const m = key.match(/\/beds\/([^/]+)\/fixed\.md$/);
-  if (m) fileBySlug.set(m[1], key);
+  const m = key.replace(/\\/g, "/").match(/\/beds\/([^/]+)\/(fixed|upd-1|upd-2)\.md$/);
+  if (!m) continue;
+  const slug = m[1];
+  const kind = m[2] as SnapKind;
+  const prev = fileBySlug.get(slug);
+  const prevKind = (prev?.match(/\/(fixed|upd-1|upd-2)\.md$/)?.[1] ?? "fixed") as SnapKind;
+  if (!prev || rank[kind] > rank[prevKind]) fileBySlug.set(slug, key);
 }
 
 async function readSpec(slug: string): Promise<string> {
