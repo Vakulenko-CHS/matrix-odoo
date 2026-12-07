@@ -2,6 +2,13 @@
 
 ## Entries (newest first)
 
+### 2026-12-07 — апрув last-check + Тетяна без ламінату
+
+- **Agent / human:** agent / user
+- **Summary:** 2026-12-03 **17:28** Ілля → Карен (відпустка) чернетку last-check. 2026-12-07 **09:44** Карен: «Наче все гуд… Можеш відправляти». **09:45** той самий текст клієнтам (без «є що додати»). **09:55** Тетяна: Дельта, Террі, Скай — ламінат не треба, не йде; інше вірно. **09:57** Ілля: внесу і сьогодні заллю. Репо: знято ламінат з 19 `fixed.md` (3-1 порожній, 4-2 без деталей). Хьюго не чіпали. Odoo не імпортовано.
+- **Files:** `furniture/beds/{delta,terry-*,sky-*}/{fixed,DIFF}.md`, `furniture/KNOWLEDGE.md`, `apps/tasks/BOARD.md`, `apps/tasks/outbound/2026-12-07-T-BED-01-clients.md`, `apps/tasks/inbound/2026-12-07-T-BED-01-tetiana.md`, `apps/tasks/outbound/2026-12-03-T-BED-01-karen-draft.md`
+- **Git:** not committed
+
 ### 2026-12-03 — примітки складу і копія з референсом
 
 - **Agent / human:** agent / user
