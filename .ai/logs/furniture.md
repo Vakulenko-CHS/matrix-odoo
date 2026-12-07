@@ -2,6 +2,13 @@
 
 ## Entries (newest first)
 
+### 2026-12-07 — ламінат = upd 4
+
+- **Agent / human:** agent / user
+- **Summary:** Раунд ламінату — глобальний **upd 4** (Хьюго вже зайняв 3). UI: `upd-4` з `fixed.md`. Знімки upd-1/upd-2 лишились як історія.
+- **Files:** `apps/beds/src/bed-versions.ts`, `apps/beds/src/main.ts`, `apps/beds/src/furniture.css`, `furniture/inventory.{md,json}`
+- **Git:** pending
+
 ### 2026-12-07 — ламінат як один UPD на beds
 
 - **Agent / human:** agent / user

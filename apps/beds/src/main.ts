@@ -162,7 +162,12 @@ function renderList() {
       ap.textContent = "апрув";
       slotExtra.append(ap);
     }
-    if (it.vadim_review === "upd-1" || it.vadim_review === "upd-2" || it.vadim_review === "upd-3") {
+    if (
+      it.vadim_review === "upd-1" ||
+      it.vadim_review === "upd-2" ||
+      it.vadim_review === "upd-3" ||
+      it.vadim_review === "upd-4"
+    ) {
       const rv = document.createElement("span");
       rv.className = `furn-badge furn-badge--${it.vadim_review}`;
       rv.textContent = it.vadim_review.replace("-", " ");

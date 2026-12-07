@@ -1,4 +1,4 @@
-export type BedVersionId = "original" | "upd-1" | "upd-2" | "upd-3";
+export type BedVersionId = "original" | "upd-1" | "upd-2" | "upd-3" | "upd-4";
 
 export type BedVersionOpt = {
   id: BedVersionId;
@@ -27,10 +27,14 @@ export function bedVersions(
   if (has.fixed && vadimReview === "upd-3") {
     out.push({ id: "upd-3", label: "upd 3", file: "fixed" });
   }
+  if (has.fixed && vadimReview === "upd-4") {
+    out.push({ id: "upd-4", label: "upd 4", file: "fixed" });
+  }
   return out;
 }
 
 export function latestBedVersion(opts: BedVersionOpt[]): BedVersionId {
+  if (opts.some((o) => o.id === "upd-4")) return "upd-4";
   if (opts.some((o) => o.id === "upd-3")) return "upd-3";
   if (opts.some((o) => o.id === "upd-2")) return "upd-2";
   if (opts.some((o) => o.id === "upd-1")) return "upd-1";
