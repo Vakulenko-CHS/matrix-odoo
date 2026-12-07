@@ -2,12 +2,26 @@
 
 ## Entries (newest first)
 
+### 2026-12-07 — ламінат як один UPD на beds
+
+- **Agent / human:** agent / user
+- **Summary:** Знімок попереднього `fixed.md` з HEAD: 11 ліжок `upd-1.md` (були upd 1) → мітка **upd 2**; 12 газ Скай/Террі `upd-2.md` → **upd 3**. `fixed.md` = Тетяна без ламінату + Ліра 3-1. Хьюго/Лея/Балі не чіпали.
+- **Files:** `furniture/beds/{delta,terry-*,sky-*,lira*}/**`, `furniture/inventory.{md,json}`
+- **Git:** pending same commit as specs
+
+### 2026-12-07 — Ліра: закрити дірку 3-1
+
+- **Agent / human:** agent / user
+- **Summary:** Чому пропустив: `ai-check` не ловить порожній 3-1 при споживанні в 4-2 (ланцюг — диванні шаблони). Скан 40 fixed: така дірка лише на 4 Ліра/Ліра-2. Дописано листи 1420/1620 + 2071 за формулою Скай. Інші цехи (2-1/2-2/2-3/2-4/1/3-2/5 → 4-x/6) без такої дірки.
+- **Files:** `furniture/beds/lira-*/{fixed,DIFF}.md`, `furniture/beds/lira2-*/{fixed,DIFF}.md`, `furniture/KNOWLEDGE.md`
+- **Git:** not committed
+
 ### 2026-12-07 — апрув last-check + Тетяна без ламінату
 
 - **Agent / human:** agent / user
 - **Summary:** 2026-12-03 **17:28** Ілля → Карен (відпустка) чернетку last-check. 2026-12-07 **09:44** Карен: «Наче все гуд… Можеш відправляти». **09:45** той самий текст клієнтам (без «є що додати»). **09:55** Тетяна: Дельта, Террі, Скай — ламінат не треба, не йде; інше вірно. **09:57** Ілля: внесу і сьогодні заллю. Репо: знято ламінат з 19 `fixed.md` (3-1 порожній, 4-2 без деталей). Хьюго не чіпали. Odoo не імпортовано.
 - **Files:** `furniture/beds/{delta,terry-*,sky-*}/{fixed,DIFF}.md`, `furniture/KNOWLEDGE.md`, `apps/tasks/BOARD.md`, `apps/tasks/outbound/2026-12-07-T-BED-01-clients.md`, `apps/tasks/inbound/2026-12-07-T-BED-01-tetiana.md`, `apps/tasks/outbound/2026-12-03-T-BED-01-karen-draft.md`
-- **Git:** not committed
+- **Git:** logs `90d0160`; спеки Дельта/Террі/Скай ще не в коміті
 
 ### 2026-12-03 — примітки складу і копія з референсом
 

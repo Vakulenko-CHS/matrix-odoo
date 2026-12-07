@@ -14,7 +14,7 @@
       "v": "Готово 😎"
     },
     "status": "draft-fixed",
-    "vadim_review": "upd-1"
+    "vadim_review": "upd-2"
   },
   {
     "slug": "terry-80x190",
@@ -31,7 +31,7 @@
       "v": "Питання ❓"
     },
     "status": "draft-fixed",
-    "vadim_review": "upd-1"
+    "vadim_review": "upd-2"
   },
   {
     "slug": "terry-90x200",
@@ -48,7 +48,7 @@
       "v": "Питання ❓"
     },
     "status": "draft-fixed",
-    "vadim_review": "upd-1"
+    "vadim_review": "upd-2"
   },
   {
     "slug": "terry-116x200",
@@ -65,7 +65,7 @@
       "v": "Питання ❓"
     },
     "status": "draft-fixed",
-    "vadim_review": "upd-1"
+    "vadim_review": "upd-2"
   },
   {
     "slug": "terry-80x190-gas",
@@ -82,7 +82,7 @@
       "v": "В процесі 🫡"
     },
     "status": "draft-fixed",
-    "vadim_review": "upd-2"
+    "vadim_review": "upd-3"
   },
   {
     "slug": "terry-80x200-gas",
@@ -99,7 +99,7 @@
       "v": "В процесі 🫡"
     },
     "status": "draft-fixed",
-    "vadim_review": "upd-2"
+    "vadim_review": "upd-3"
   },
   {
     "slug": "terry-90x190-gas",
@@ -116,7 +116,7 @@
       "v": "В процесі 🫡"
     },
     "status": "draft-fixed",
-    "vadim_review": "upd-2"
+    "vadim_review": "upd-3"
   },
   {
     "slug": "terry-90x200-gas",
@@ -133,7 +133,7 @@
       "v": "Готово 😎"
     },
     "status": "etalon",
-    "vadim_review": "upd-2"
+    "vadim_review": "upd-3"
   },
   {
     "slug": "terry-120x190-gas",
@@ -150,7 +150,7 @@
       "v": "В процесі 🫡"
     },
     "status": "draft-fixed",
-    "vadim_review": "upd-2"
+    "vadim_review": "upd-3"
   },
   {
     "slug": "terry-120x200-gas",
@@ -167,7 +167,7 @@
       "v": "В процесі 🫡"
     },
     "status": "draft-fixed",
-    "vadim_review": "upd-2"
+    "vadim_review": "upd-3"
   },
   {
     "slug": "sky-80x190",
@@ -184,7 +184,7 @@
       "v": "Питання ❓"
     },
     "status": "draft-fixed",
-    "vadim_review": "upd-1"
+    "vadim_review": "upd-2"
   },
   {
     "slug": "sky-90x200",
@@ -201,7 +201,7 @@
       "v": "Питання ❓"
     },
     "status": "draft-fixed",
-    "vadim_review": "upd-1"
+    "vadim_review": "upd-2"
   },
   {
     "slug": "sky-116x200",
@@ -218,7 +218,7 @@
       "v": ""
     },
     "status": "draft-fixed",
-    "vadim_review": "upd-1",
+    "vadim_review": "upd-2",
     "vadim_approved": true
   },
   {
@@ -236,7 +236,7 @@
       "v": ""
     },
     "status": "draft-fixed",
-    "vadim_review": "upd-2"
+    "vadim_review": "upd-3"
   },
   {
     "slug": "sky-80x200-gas",
@@ -253,7 +253,7 @@
       "v": ""
     },
     "status": "draft-fixed",
-    "vadim_review": "upd-2"
+    "vadim_review": "upd-3"
   },
   {
     "slug": "sky-90x190-gas",
@@ -270,7 +270,7 @@
       "v": ""
     },
     "status": "draft-fixed",
-    "vadim_review": "upd-2"
+    "vadim_review": "upd-3"
   },
   {
     "slug": "sky-90x200-gas",
@@ -287,7 +287,7 @@
       "v": ""
     },
     "status": "draft-fixed",
-    "vadim_review": "upd-2"
+    "vadim_review": "upd-3"
   },
   {
     "slug": "bali-140x200",
@@ -508,7 +508,7 @@
       "v": ""
     },
     "status": "draft-fixed",
-    "vadim_review": "upd-1"
+    "vadim_review": "upd-2"
   },
   {
     "slug": "lira-160x200",
@@ -525,7 +525,7 @@
       "v": ""
     },
     "status": "draft-fixed",
-    "vadim_review": "upd-1"
+    "vadim_review": "upd-2"
   },
   {
     "slug": "lira2-140x200",
@@ -542,7 +542,7 @@
       "v": ""
     },
     "status": "draft-fixed",
-    "vadim_review": "upd-1"
+    "vadim_review": "upd-2"
   },
   {
     "slug": "lira2-160x200",
@@ -559,7 +559,7 @@
       "v": ""
     },
     "status": "draft-fixed",
-    "vadim_review": "upd-1"
+    "vadim_review": "upd-2"
   },
   {
     "slug": "hugo-90x200-gas",
@@ -661,7 +661,7 @@
       "v": ""
     },
     "status": "draft-fixed",
-    "vadim_review": "upd-2"
+    "vadim_review": "upd-3"
   },
   {
     "slug": "sky-120x190-gas",
@@ -678,6 +678,6 @@
       "v": ""
     },
     "status": "draft-fixed",
-    "vadim_review": "upd-2"
+    "vadim_review": "upd-3"
   }
 ]
